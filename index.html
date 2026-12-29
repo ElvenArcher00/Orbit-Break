@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Orbit Break · 1.0.0-rc.3.2</title>
+<title>Orbit Break · 1.0.0</title>
 <style>
 :root{color-scheme:dark;--bg:#0B1020;--panel:#151D33;--ink:#F8FAFC;--sub:#94A3B8;--ice:#22D3EE;--violet:#A78BFA;--gold:#FBBF24;--bad:#FB7185}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -7522,8 +7522,8 @@ function pulse7(k){
   }
  }
 }
-// Release candidate presentation. Time and units here never enter the solver.
-const version8='1.0.0-rc.3.2';
+// Release presentation. Time and units here never enter the solver.
+const version8='1.0.0';
 const base8={intro:true,seen:false,last:'',quality:'Auto',particles:75,glow:true,contrast:false,large:false,left:false};
 let view8={...base8},intro8=null,profileDirect8=false,backAbout8=false;
 const modes8=()=>({Classic:classicSlot,Blitz:sessions.Blitz,Daily:sessions.Daily,Zen:sessions.Zen,V0:slots[0],V1:slots[1],V2:slots[2]});
@@ -7647,7 +7647,7 @@ function handbook8(){
  return entries.map(([title,note])=>'<details><summary>'+title+'</summary><p>'+note+'</p></details>').join('')
 }
 function about8(){
- return {title:'About Orbit Break',content:'<section class="about8"><b>ORBIT BREAK</b><p>Every Angle Matters.</p><small>Release candidate · '+version8+'</small></section><p>Original game with procedural Canvas artwork and a 14-track Web Audio score. Built with Codex and refined through player feedback.</p><p>Plays offline. Your saves live in this browser. Keep a portable copy before changing devices or clearing site data.</p>'+btn('replay8','Replay opening')+back()}
+ return {title:'About Orbit Break',content:'<section class="about8"><b>ORBIT BREAK</b><p>Every Angle Matters.</p><small>Version '+version8+'</small></section><p>Original game with procedural Canvas artwork and a 14-track Web Audio score. Built with Codex and refined through player feedback.</p><p>Plays offline. Your saves live in this browser. Keep a portable copy before changing devices or clearing site data.</p>'+btn('replay8','Replay opening')+back()}
 }
 function option8(k,label){return '<div class="row">'+label+'<button data-opt8="'+k+'" aria-label="'+label+'" aria-pressed="'+view8[k]+'">'+(view8[k]?'On':'Off')+'</button></div>'}
 function pages8(k){if(k==='graphics8')return graphicsPage8();if(k==='about8')return about8();return savesPage8(k)}
