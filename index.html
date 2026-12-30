@@ -4,12 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orbit Break · 1.0.0</title>
-<meta name="theme-color" content="#0B1020">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./icon-180.png">
-<meta name="apple-mobile-web-app-title" content="Orbit Break">
-<meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{color-scheme:dark;--bg:#0B1020;--panel:#151D33;--ink:#F8FAFC;--sub:#94A3B8;--ice:#22D3EE;--violet:#A78BFA;--gold:#FBBF24;--bad:#FB7185}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -626,6 +620,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .miniRadio #lockNote{color:#bcd1e4;font-weight:500}
 .miniRadio .transport6 [aria-pressed=true]{border-color:var(--ice)}
 </style>
+<meta name="theme-color" content="#0B1020">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Orbit Break">
+<meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
 <div id="intro8" hidden><canvas id="film8" aria-hidden="true"></canvas><button id="skip8">Skip intro ›</button></div>
@@ -7656,8 +7656,53 @@ function about8(){
  return {title:'About Orbit Break',content:'<section class="about8"><b>ORBIT BREAK</b><p>Every Angle Matters.</p><small>Version '+version8+'</small></section><p>Original game with procedural Canvas artwork and a 14-track Web Audio score. Built with Codex and refined through player feedback.</p><p>Plays offline. Your saves live in this browser. Keep a portable copy before changing devices or clearing site data.</p>'+btn('replay8','Replay opening')+back()}
 }
 function option8(k,label){return '<div class="row">'+label+'<button data-opt8="'+k+'" aria-label="'+label+'" aria-pressed="'+view8[k]+'">'+(view8[k]?'On':'Off')+'</button></div>'}
-function pages8(k){if(k==='graphics8')return graphicsPage8();if(k==='about8')return about8();return savesPage8(k)}
+let installRequest=null,offlineStatus='Preparing offline play…';
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function refreshInstall(){
+ const status=document.getElementById('cacheStatus');
+ if(status)status.textContent=offlineStatus;
+ const button=document.querySelector('[data-go="installOrbit"]');
+ if(button)button.hidden=installed()||!installRequest;
+}
+function installPage(){
+ const tips=installed()?'<p>Orbit Break is running from your Home Screen.</p>':
+ '<p><b>Android</b> · In Chrome, open ⋮ → Add to Home screen → Install.</p>'+
+ '<p><b>iPhone</b> · In Safari, tap Share → Add to Home Screen. Enable Open as Web App if shown, then tap Add.</p>'+
+ '<p><b>Desktop</b> · Look for the install icon in the browser address bar.</p>';
+ return {title:'Install & offline play',content:'<div class="label" id="cacheStatus" role="status">'+offlineStatus+'</div>'+
+ '<button class="primary" data-go="installOrbit" '+(installed()||!installRequest?'hidden':'')+'>Install Orbit Break</button>'+tips+
+ '<p>Open the game online once in the installed app. Wait for “Ready offline” before disconnecting. Close all game windows and reopen to apply a downloaded update.</p>'+
+ '<p>Export your save before switching sites, browsers or devices.</p>'+btn('back','Back')};
+}
+window.addEventListener('beforeinstallprompt',e=>{installRequest=e;refreshInstall()});
+window.addEventListener('appinstalled',()=>{installRequest=null;refreshInstall()});
+async function promptInstall(){
+ const request=installRequest;if(!request)return;
+ installRequest=null;refreshInstall();
+ try{await request.prompt();await request.userChoice}catch{warn('Use your browser menu to install.')}
+}
+function cacheStatus(text){offlineStatus=text;refreshInstall()}
+if('serviceWorker' in navigator && window.isSecureContext){
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+  function check(){
+   if(reg.waiting && reg.active)cacheStatus('Ready offline · Update on next launch');
+   else if(reg.active?.state==='activated')cacheStatus('Ready offline');
+   else if(!reg.installing&&!reg.active&&!reg.waiting)cacheStatus('Offline setup failed · Reopen online');
+  }
+  function watch(){reg.installing?.addEventListener('statechange',check);check()}
+  reg.addEventListener('updatefound',watch);watch();
+  navigator.serviceWorker.ready.then(check);
+ }).catch(()=>cacheStatus('Offline setup failed · Reopen online'));
+}else cacheStatus('Offline setup needs HTTPS and browser support.');
+
+function pages8(k){
+ if(k==='privacyMobile')return {title:'Privacy',content:"<p><b>Orbit Break \u00b7 Version 1.0.0</b></p>\n<p>Your scores, sessions, settings, unlocks and recovery copies stay in local storage. The game has no accounts, advertising or analytics SDKs. It does not upload your saves.</p>\n<p>Export creates a JSON file in the location you choose or your browser\u2019s downloads. A cloud folder may sync that file through its provider. Imports are checked locally. Keep backups private.</p>\n<p>Reset progress in Save management to start over. A recovery copy can remain. Clear the site\u2019s storage or Android app data to remove local records and cached files. Delete exported files separately. Device backup settings may affect copies.</p>\n<p>The web edition contacts its hosting provider to download the game and check for updates. The host may process connection details such as your IP address, request time and browser information. The Android game runs from bundled files.</p>"+btn('back','Back')};
+ if(k==='installMobile')return installPage();
+if(k==='graphics8')return graphicsPage8();if(k==='about8')return about8();return savesPage8(k)}
 function actions8(k){
+ if(k==='privacyMobile'||k==='installMobile'){openMenu(k);return true}
+ if(k==='installOrbit'){promptInstall();return true}
+
  if(saveAction8(k))return true;
  if(k==='graphics8'){openMenu(k);return true}
  if(k==='skip8'){endIntro8();return true}
@@ -7668,6 +7713,7 @@ function actions8(k){
  return false
 }
 function back8(){
+ if(menu==='privacyMobile'||menu==='installMobile'){parent8('settings');return true}
  if(menu==='saves8'){parent8('settings');return true}
  if(['apply8','reset8'].includes(menu)){pendingImport=null;openMenu('saves8');return true}
  if(menu==='graphics8'){parent8('settings');return true}
@@ -8157,9 +8203,9 @@ function openMenu(k){
   title='Settings';
   const rows=[['showAngle','Angle Indicator'],['precision','Precision Aiming'],['auto','Auto Speed'],['shake','Screen Shake'],['reduced','Reduced Motion']];
   if(navigator.vibrate)rows.push(['haptics','Haptics']);
-  content=btn('audioMix','Audio &amp; music · '+(prefs.muted?'Muted':prefs.volume+'%'))+'<div class="row">Aim Assist<button id="assistSetting" data-go="assist" title="Cycle Aim Assist">'+level()+'</button></div>'+rows.map(([id,t])=>'<div class="row">'+t+('<button data-pref="'+id+'" aria-label="'+t+'" aria-pressed="'+prefs[id]+'">'+(prefs[id]?'On':'Off')+'</button>')+'</div>').join('')+
+  content=btn('installMobile','Install &amp; offline play')+btn('audioMix','Audio &amp; music · '+(prefs.muted?'Muted':prefs.volume+'%'))+'<div class="row">Aim Assist<button id="assistSetting" data-go="assist" title="Cycle Aim Assist">'+level()+'</button></div>'+rows.map(([id,t])=>'<div class="row">'+t+('<button data-pref="'+id+'" aria-label="'+t+'" aria-pressed="'+prefs[id]+'">'+(prefs[id]?'On':'Off')+'</button>')+'</div>').join('')+
   btn('graphics8','Graphics · '+view8.quality)+option8('intro','Opening sequence')+btn('about8','About · '+version8)+(!storageOK?'<p>Storage is unavailable. Export before leaving.</p>':'')+
-  option8('contrast','High contrast')+option8('large','Larger menu text')+option8('left','Left-handed controls')+btn('saves8','Save management')+'<a class="file" href="./privacy.html">Privacy policy</a>'+back()
+  option8('contrast','High contrast')+option8('large','Larger menu text')+option8('left','Left-handed controls')+btn('saves8','Save management')+btn('privacyMobile','Privacy')+back()
  }else if(k==='restart'){
   title='Start over?';content='<p>Your current Classic run will be replaced. Your best score stays saved.</p>'+btn('begin','Restart Classic','primary')+btn('back','Cancel')
  }else if(k==='results'){
@@ -8512,10 +8558,6 @@ function frame(now){
 $('arrival').onanimationend=()=>{$('arrival').hidden=true};
 $('intro8').onclick=e=>{if(!e.target.closest('button'))endIntro8()};
 choose8(view8.quality==='Auto'?2:qualities8.indexOf(view8.quality)-1);home();beginIntro8();requestAnimationFrame(frame);
-if('serviceWorker' in navigator && window.isSecureContext){
- navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
-  .catch(error=>console.error('Service worker registration failed:',error));
-}
 </script>
 </body>
 </html>
