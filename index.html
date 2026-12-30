@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orbit Break · 1.0.0</title>
+<meta name="theme-color" content="#0B1020">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Orbit Break">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{color-scheme:dark;--bg:#0B1020;--panel:#151D33;--ink:#F8FAFC;--sub:#94A3B8;--ice:#22D3EE;--violet:#A78BFA;--gold:#FBBF24;--bad:#FB7185}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -8153,7 +8159,7 @@ function openMenu(k){
   if(navigator.vibrate)rows.push(['haptics','Haptics']);
   content=btn('audioMix','Audio &amp; music · '+(prefs.muted?'Muted':prefs.volume+'%'))+'<div class="row">Aim Assist<button id="assistSetting" data-go="assist" title="Cycle Aim Assist">'+level()+'</button></div>'+rows.map(([id,t])=>'<div class="row">'+t+('<button data-pref="'+id+'" aria-label="'+t+'" aria-pressed="'+prefs[id]+'">'+(prefs[id]?'On':'Off')+'</button>')+'</div>').join('')+
   btn('graphics8','Graphics · '+view8.quality)+option8('intro','Opening sequence')+btn('about8','About · '+version8)+(!storageOK?'<p>Storage is unavailable. Export before leaving.</p>':'')+
-  option8('contrast','High contrast')+option8('large','Larger menu text')+option8('left','Left-handed controls')+btn('saves8','Save management')+back()
+  option8('contrast','High contrast')+option8('large','Larger menu text')+option8('left','Left-handed controls')+btn('saves8','Save management')+'<a class="file" href="./privacy.html">Privacy policy</a>'+back()
  }else if(k==='restart'){
   title='Start over?';content='<p>Your current Classic run will be replaced. Your best score stays saved.</p>'+btn('begin','Restart Classic','primary')+btn('back','Cancel')
  }else if(k==='results'){
@@ -8506,6 +8512,10 @@ function frame(now){
 $('arrival').onanimationend=()=>{$('arrival').hidden=true};
 $('intro8').onclick=e=>{if(!e.target.closest('button'))endIntro8()};
 choose8(view8.quality==='Auto'?2:qualities8.indexOf(view8.quality)-1);home();beginIntro8();requestAnimationFrame(frame);
+if('serviceWorker' in navigator && window.isSecureContext){
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
+  .catch(error=>console.error('Service worker registration failed:',error));
+}
 </script>
 </body>
 </html>
