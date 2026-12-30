@@ -1,7 +1,7 @@
 // Precache the whole release before switching versions. Let existing games finish.
 const base = self.registration.scope;
 const prefix = 'orbit-break:' + base + ':';
-const name = prefix + '53fedbf7b26709';
+const name = prefix + 'bbc735554ac3cc';
 const files = ['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','maskable-512.png','privacy.html'];
 const urls = files.map(file => new URL(file,base).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
