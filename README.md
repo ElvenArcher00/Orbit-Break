@@ -1,94 +1,41 @@
-# Orbit Break 1.0.0
+<p align="center">
+  <img src="./Link-preview.png" alt="Orbit Break — Every Angle Matters" width="100%">
+</p>
 
-**Every Angle Matters.**
+# Orbit Break
 
-Orbit Break is a standalone, browser-based arcade physics game. Aim shots across a descending brick arena, trigger chain reactions, and use wall rebounds and special mechanics to keep the launcher line clear.
+Bank shots off the walls, blast through descending bricks, and build a bigger fleet with every volley. Take on five distinct modes—from a daily three-volley puzzle to free-form Zen practice—in a fast, skill-based arcade game.
 
-The complete game is contained in `index.html`. It has no account requirement, build step, runtime dependencies, or network connection requirement.
+## Game Modes & Features
 
-## Play
-
-Open [`index.html`](./index.html) in a modern desktop or mobile browser.
-
-For the best standalone experience:
-
-1. Download or clone this repository.
-2. Extract the files if they are in a ZIP archive.
-3. Open `index.html` in a browser that supports local JavaScript and Web Audio.
-4. Tap the opening to begin. Audio becomes available after an initial interaction.
-
-You can also serve the repository locally:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then visit `http://localhost:8000`.
-
-## Game modes
-
-| Mode | Objective |
-|---|---|
-| Classic | Keep descending bricks above the launcher line. |
-| Voyage | Clear 30 stages across Normal, Hard, and Expert, with 270 stars available across 90 stage variations. |
-| Blitz | Start with 30 balls and full Overdrive, then maximize your combo across ten committed volleys. |
-| Daily Orbit | Solve a daily puzzle in up to three volleys. Only first-attempt wins count toward streaks. |
-| Zen | Practice without a loss condition using dynamic, evolving, or fixed layouts. |
-
-## Controls
-
-| Action | Touch / mouse / pen | Keyboard |
+| Mode | Preview | What to expect |
 |---|---|---|
-| Aim | Touch or click the board, then drag relative to the launcher | Arrow keys |
-| Precision aim | Hold still for half a second, then make small movements | Hold Shift with the arrow keys |
-| Fire | Release the drag outside the cancel target | Space |
-| Cancel | Release inside **Release to cancel** below the board | Escape |
-| Pause | Open the pause control | Escape |
-| Navigate menus | Tap or click controls | Tab and Enter |
+| **Classic** | ![Classic mode: bank the shot](./02-classic.png) | Keep the descending rows above the launch line. Aim, rebound off the walls, and grow your ball count. |
+| **Voyage** | ![Voyage mode: earn every star](./03-voyage.png) | Master 30 stages across Normal, Hard, and Expert difficulties; chase stars and stage objectives. |
+| **Blitz** | ![Blitz mode: chain the blasts](./04-blitz.png) | Make every shot count: chain explosions and maximize your score across ten volleys. |
+| **Daily Orbit** | ![Daily Orbit: three shots, one puzzle](./05-daily-orbit.png) | Solve a fresh daily puzzle in three volleys and build your first-attempt streak. |
+| **Zen** | ![Zen mode: unleash 100 balls](./06-zen.png) | Practice freely with configurable layouts and ball counts, then undo your last volley. |
 
-Other in-game controls include Aim Assist, speed selection, Recall, Overdrive, pause settings, and save management.
+## Gameplay Screenshots
 
-## Core mechanics
+| Home | Choose a mode | In-game action |
+|---|---|---|
+| <img src="./home.png" alt="Orbit Break home screen" width="100%"> | <img src="./modes.png" alt="Orbit Break mode selection" width="100%"> | <img src="./laser.png" alt="Orbit Break gameplay with a laser effect" width="100%"> |
 
-- **Orbit Link:** Send a ball through both cyan rings with a wall rebound between crossings.
-- **Splitter:** Create violet copies at physical crossings.
-- **Explosives and electricity:** Damage neighboring bricks or chain electric hits.
-- **Lasers and linked bricks:** Trigger row, column, and connected-cell effects.
-- **Deflectors and portals:** Change ball trajectories and redirect movement.
-- **Armor, regeneration, switches, wells, and bosses:** Combine layered brick behaviors throughout progression.
+## How to Play
 
-The game includes 14 original procedural tracks, 60 earned cosmetics, five named loadouts, and five independent game modes.
+1. Choose a mode and drag on the board to aim.
+2. Release to fire. Use wall rebounds to send balls through the brick field.
+3. Keep bricks from reaching the launch line, collect extra balls, and use tools such as Aim Assist, Speed, Recall, and Overdrive when they help.
 
-## Progress and saves
+On desktop, use the arrow keys to aim, **Shift** for fine adjustment, **Space** to fire, and **Escape** to cancel or pause.
 
-Orbit Break saves locally in the current browser. Use the game tab for only one active session at a time.
+## Install as a PWA
 
-In **Settings → Save management**, you can:
+Open the game from its **HTTPS** address in a supported browser. The service worker caches the game for offline play after it has loaded successfully online; installation and offline support depend on browser support.
 
-- Export progress to a portable JSON file
-- Import a save with a preview
-- Restore a local backup
-- Reset all progress after confirmation
+- **iPhone / iPad:** Open the game in Safari, tap **Share**, choose **Add to Home Screen**, then tap **Add**.
+- **Android:** Open the game in Chrome, open the browser menu, and choose **Install app** or **Add to Home screen**.
+- **Desktop:** In Chrome or Edge, use the install icon in the address bar or choose **Install Orbit Break** from the browser menu. In Safari on macOS, choose **File → Add to Dock**.
 
-Export before clearing browser storage, changing browsers, or replacing the HTML file. Local storage may be unavailable in some browser or file-viewer configurations; in that case, export before closing the page.
-
-Save data uses the v8 format and remains compatible with the RC3.2 build.
-
-## Documentation
-
-- [Player Guide](./Orbit-Break-v1.0.0-Player-Guide.md) - controls, modes, mechanics, music, comfort settings, and save recovery
-- [Release Notes](./Orbit-Break-v1.0.0-Release-Notes.md) - stable release overview and known limitations
-- [QA Report](./Orbit-Break-v1.0.0-QA-Report.md) - test environment, measured results, and verification scope
-
-## Technical notes
-
-- Single-file HTML, CSS, and JavaScript game
-- Canvas rendering
-- Local browser storage
-- Procedural Web Audio soundtrack
-- Touch, mouse, pen, and keyboard input
-- No external assets or build dependencies
-
-## License
-
-No license file is currently included in this repository. Copyright terms should be confirmed before redistributing or reusing the project outside personal use.
+Orbit Break stores progress in the browser on your device. Export a save from **Settings → Save management** before clearing browser data or switching devices.
